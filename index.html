@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Astrix Communications | Managed FreePBX (AWS), SIP Trunks, Domains, Google Workspace, Web Hosting</title>
+  <meta name="description" content="Astrix Communications provides managed FreePBX on AWS, SIP trunking, domain + DNS management, Google Workspace reselling, and web hosting & launch services." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --card2:#0f1730;
+      --text:#e9ecf7;
+      --muted:#b8c0e0;
+      --brand:#6ee7ff;
+      --brand2:#8b5cf6;
+      --ok:#22c55e;
+      --warn:#fbbf24;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius:18px;
+      --radius2:24px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:radial-gradient(1200px 600px at 15% -10%, rgba(110,231,255,.18), transparent 60%),radial-gradient(900px 500px at 90% 10%, rgba(139,92,246,.18), transparent 55%),var(--bg); color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px;}
+    header{position:sticky; top:0; z-index:10; backdrop-filter:saturate(140%) blur(14px); background:rgba(11,16,32,.65); border-bottom:1px solid var(--line);} 
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:14px;}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;}
+    .mark{width:34px;height:34px;border-radius:12px; background:linear-gradient(135deg,var(--brand),var(--brand2)); box-shadow:0 10px 30px rgba(110,231,255,.18);} 
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end;}
+    .navlinks a{font-size:14px; color:var(--muted); padding:8px 10px; border-radius:999px; border:1px solid transparent;}
+    .navlinks a:hover{color:var(--text); border-color:var(--line); background:rgba(255,255,255,.04)}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:999px; font-weight:700; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--text);} 
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.08)}
+    .btn.primary{border:0; background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#0b1020; box-shadow:0 18px 50px rgba(139,92,246,.20);} 
+    .btn.primary:hover{filter:brightness(1.05)}
+
+    .hero{padding:70px 0 30px;}
+    .heroGrid{display:grid; grid-template-columns: 1.15fr .85fr; gap:24px; align-items:stretch;}
+    @media (max-width: 920px){.heroGrid{grid-template-columns:1fr;}}
+    .pill{display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--muted); font-size:13px;}
+    .pill b{color:var(--text)}
+    h1{font-size:48px; line-height:1.05; margin:14px 0 12px; letter-spacing:-.6px;}
+    @media (max-width: 520px){h1{font-size:38px;}}
+    .lead{font-size:18px; color:var(--muted); line-height:1.55; margin:0 0 18px;}
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin:18px 0 0;}
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+    .badge{font-size:12px; color:var(--muted); padding:8px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:var(--radius2); box-shadow:var(--shadow); overflow:hidden;}
+    .cardInner{padding:18px 18px 16px;}
+    .card h3{margin:0 0 6px; font-size:18px;}
+    .card p{margin:0; color:var(--muted); line-height:1.45;}
+    .miniGrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
+    @media (max-width: 520px){.miniGrid{grid-template-columns:1fr;}}
+    .mini{border:1px solid var(--line); border-radius:var(--radius); background:rgba(255,255,255,.03); padding:12px;}
+    .mini .k{font-size:12px; color:var(--muted)}
+    .mini .v{font-size:18px; font-weight:800; margin-top:3px;}
+
+    section{padding:46px 0;}
+    .sectionHead{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px;}
+    .sectionHead h2{font-size:28px; margin:0; letter-spacing:-.3px;}
+    .sectionHead p{margin:0; color:var(--muted); max-width:620px; line-height:1.5;}
+
+    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+    @media (max-width: 980px){.grid3{grid-template-columns:1fr;}}
+
+    .pricingGrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+    @media (max-width: 980px){.pricingGrid{grid-template-columns:1fr;}}
+
+    .priceCard{border-radius:var(--radius2); border:1px solid var(--line); background:rgba(18,26,51,.70); box-shadow:var(--shadow); overflow:hidden;}
+    .pcTop{padding:18px; background:linear-gradient(135deg, rgba(110,231,255,.12), rgba(139,92,246,.12)); border-bottom:1px solid var(--line);} 
+    .pcTop .tag{display:inline-flex; font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--muted)}
+    .pcTop h3{margin:10px 0 4px; font-size:18px;}
+    .pcTop .sub{margin:0; color:var(--muted); font-size:14px;}
+    .pcBody{padding:18px;}
+    .price{display:flex; align-items:flex-end; gap:8px; margin:10px 0 12px;}
+    .price .amt{font-size:34px; font-weight:900; letter-spacing:-.6px;}
+    .price .per{color:var(--muted); font-size:14px; padding-bottom:6px;}
+    ul{margin:0; padding-left:18px; color:var(--muted); line-height:1.55;}
+    li{margin:6px 0;}
+    .pcFoot{padding:16px 18px; border-top:1px solid var(--line); display:flex; gap:10px; flex-wrap:wrap;}
+
+    .twoCol{display:grid; grid-template-columns: 1fr 1fr; gap:14px;}
+    @media (max-width: 980px){.twoCol{grid-template-columns:1fr;}}
+
+    .table{border:1px solid var(--line); border-radius:var(--radius2); overflow:hidden; background:rgba(255,255,255,.02)}
+    .row{display:flex; justify-content:space-between; gap:16px; padding:12px 14px; border-bottom:1px solid var(--line)}
+    .row:last-child{border-bottom:0}
+    .row .l{color:var(--muted)}
+    .row .r{font-weight:800}
+
+    footer{padding:26px 0 46px; border-top:1px solid var(--line); color:var(--muted)}
+    .footGrid{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+    .small{font-size:13px; line-height:1.5; max-width:560px;}
+    .muted{color:var(--muted)}
+    .note{font-size:12px; color:var(--muted); margin-top:10px;}
+
+    .anchor{scroll-margin-top:84px;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          Astrix <span class="muted">Communications</span>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#voip">FreePBX & SIP</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#web">Web Hosting</a>
+        <a href="#domains">Domains & DNS</a>
+        <a href="#contact" class="btn">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="heroGrid">
+        <div>
+          <div class="pill"><b>Maryland-based</b> • Managed IT + Communications</div>
+          <h1>Business voice, email, domains, and websites — built to run reliably.</h1>
+          <p class="lead">
+            Astrix Communications delivers managed <b>FreePBX on AWS</b>, <b>SIP trunking</b>, <b>Google Workspace</b>,
+            <b>domains & DNS</b>, and <b>web hosting</b>. Clear pricing. Clean setups. Real support.
+          </p>
+          <div class="ctaRow">
+            <a class="btn primary" href="#contact">Get a Quote</a>
+            <a class="btn" href="#voip">View VoIP Pricing</a>
+          </div>
+          <div class="badges" aria-label="Highlights">
+            <div class="badge">Managed FreePBX (AWS EC2)</div>
+            <div class="badge">SIP trunks + DIDs</div>
+            <div class="badge">DNS + deliverability (SPF/DKIM/DMARC)</div>
+            <div class="badge">Web hosting + full launch</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardInner">
+            <h3>Fast start, professional finish</h3>
+            <p>Most clients start with one service and bundle the rest. We’ll size it correctly, set it up cleanly, and keep it running.</p>
+            <div class="miniGrid" role="list">
+              <div class="mini" role="listitem">
+                <div class="k">FreePBX hosting starts at</div>
+                <div class="v">$75/mo</div>
+              </div>
+              <div class="mini" role="listitem">
+                <div class="k">SIP call paths</div>
+                <div class="v">$20/mo</div>
+              </div>
+              <div class="mini" role="listitem">
+                <div class="k">Workspace licenses from</div>
+                <div class="v">$8/user</div>
+              </div>
+              <div class="mini" role="listitem">
+                <div class="k">Standard web hosting</div>
+                <div class="v">$25/mo</div>
+              </div>
+            </div>
+            <p class="note">Pricing shown is a starting point. We confirm sizing and requirements in discovery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="services" class="anchor">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Services</h2>
+            <p>Everything you need to operate: voice, email, web, and the infrastructure behind it.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card"><div class="cardInner">
+            <h3>Managed FreePBX on AWS</h3>
+            <p>Right-sized EC2 instances, backups, monitoring, updates, and support — without the DIY overhead.</p>
+          </div></div>
+          <div class="card"><div class="cardInner">
+            <h3>SIP Trunks & Numbers</h3>
+            <p>Call paths, DIDs, E911, and plan options. Built for reliability and clean routing.</p>
+          </div></div>
+          <div class="card"><div class="cardInner">
+            <h3>Domains & Custom DNS</h3>
+            <p>Domains, transfers, DNS setup, email authentication records, and ongoing changes.</p>
+          </div></div>
+          <div class="card"><div class="cardInner">
+            <h3>Google Workspace Reselling</h3>
+            <p>Licensing, setup, security baseline, migrations, and ongoing admin support.</p>
+          </div></div>
+          <div class="card"><div class="cardInner">
+            <h3>Web Hosting</h3>
+            <p>Standard hosting for your existing site or full launch where we design and set everything up.</p>
+          </div></div>
+          <div class="card"><div class="cardInner">
+            <h3>Bundled Business Stack</h3>
+            <p>Combine VoIP + Workspace + DNS + Web for a single vendor and a cleaner support path.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="voip" class="anchor">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>FreePBX (AWS) & SIP Pricing</h2>
+            <p>We host your FreePBX system on AWS EC2 and manage the infrastructure. SIP trunks and calling are billed separately.</p>
+          </div>
+        </div>
+
+        <div class="pricingGrid" aria-label="FreePBX VM Hosting Plans">
+          <div class="priceCard">
+            <div class="pcTop">
+              <span class="tag">Small • t3.small</span>
+              <h3>FreePBX VM Hosting</h3>
+              <p class="sub">1–10 users • ~10–15 concurrent calls</p>
+            </div>
+            <div class="pcBody">
+              <div class="price"><div class="amt">$75</div><div class="per">/ month</div></div>
+              <ul>
+                <li>2 vCPU • 2 GB RAM</li>
+                <li>40 GB SSD storage</li>
+                <li>Install + updates</li>
+                <li>Nightly snapshots + basic monitoring</li>
+              </ul>
+            </div>
+            <div class="pcFoot">
+              <a class="btn" href="#contact">Request sizing</a>
+            </div>
+          </div>
+
+          <div class="priceCard">
+            <div class="pcTop">
+              <span class="tag">Medium • t3.medium</span>
+              <h3>FreePBX VM Hosting</h3>
+              <p class="sub">11–40 users • ~30–40 concurrent calls</p>
+            </div>
+            <div class="pcBody">
+              <div class="price"><div class="amt">$125</div><div class="per">/ month</div></div>
+              <ul>
+                <li>2 vCPU • 4 GB RAM</li>
+                <li>60 GB SSD storage</li>
+                <li>Enhanced call handling</li>
+                <li>Priority maintenance + backup retention</li>
+              </ul>
+            </div>
+            <div class="pcFoot">
+              <a class="btn" href="#contact">Get a quote</a>
+            </div>
+          </div>
+
+          <div class="priceCard">
+            <div class="pcTop">
+              <span class="tag">Large • t3.large</span>
+              <h3>FreePBX VM Hosting</h3>
+              <p class="sub">41–100 users • ~60–80 concurrent calls</p>
+            </div>
+            <div class="pcBody">
+              <div class="price"><div class="amt">$225</div><div class="per">/ month</div></div>
+              <ul>
+                <li>2 vCPU • 8 GB RAM</li>
+                <li>80 GB SSD storage</li>
+                <li>Advanced monitoring</li>
+                <li>Faster response SLA</li>
+              </ul>
+            </div>
+            <div class="pcFoot">
+              <a class="btn" href="#contact">Talk enterprise/HA</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="twoCol">
+          <div class="card"><div class="cardInner">
+            <h3>SIP Trunks</h3>
+            <p class="muted">Capacity and phone numbers.</p>
+            <div class="table" role="table" aria-label="SIP trunk pricing">
+              <div class="row" role="row"><div class="l" role="cell">Concurrent call path</div><div class="r" role="cell">$20 / month</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Local DID</div><div class="r" role="cell">$2 / number / month</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Toll-Free DID</div><div class="r" role="cell">$4 / number / month</div></div>
+            </div>
+          </div></div>
+
+          <div class="card"><div class="cardInner">
+            <h3>Calling Plans</h3>
+            <p class="muted">Choose usage-based or unlimited.</p>
+            <div class="table" role="table" aria-label="Calling plan pricing">
+              <div class="row" role="row"><div class="l" role="cell">Pay-as-you-go (US local)</div><div class="r" role="cell">$0.015 / min</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Pay-as-you-go (US long distance)</div><div class="r" role="cell">$0.02 / min</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Unlimited US calling</div><div class="r" role="cell">$25 / SIP trunk / month</div></div>
+            </div>
+            <p class="note">International and premium destinations are not included in unlimited plans.</p>
+          </div></div>
+        </div>
+
+        <div class="note">Setup fees: Small $150 • Medium $300 • Large $500 • Enterprise/HA custom.</div>
+      </div>
+    </section>
+
+    <section id="workspace" class="anchor">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Google Workspace Reselling & Management</h2>
+            <p>Licensing, setup, security baseline, migrations, and ongoing admin support.</p>
+          </div>
+        </div>
+
+        <div class="twoCol">
+          <div class="card"><div class="cardInner">
+            <h3>Licensing (per user / month)</h3>
+            <div class="table" role="table" aria-label="Google Workspace licensing">
+              <div class="row" role="row"><div class="l" role="cell">Business Starter</div><div class="r" role="cell">$8</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Business Standard</div><div class="r" role="cell">$16</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Business Plus</div><div class="r" role="cell">$28</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Enterprise</div><div class="r" role="cell">Custom</div></div>
+            </div>
+            <p class="note">Google features and plan definitions are set by Google and may change.</p>
+          </div></div>
+
+          <div class="card"><div class="cardInner">
+            <h3>Setup, Migration & Management</h3>
+            <div class="table" role="table" aria-label="Google Workspace services">
+              <div class="row" role="row"><div class="l" role="cell">Workspace setup (one-time)</div><div class="r" role="cell">$100</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Migration (1–5 mailboxes)</div><div class="r" role="cell">$150</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Migration (6–20 mailboxes)</div><div class="r" role="cell">$300</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Migration (21–50 mailboxes)</div><div class="r" role="cell">$600</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Basic admin support (optional)</div><div class="r" role="cell">$10 / user / month</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Advanced admin & security (optional)</div><div class="r" role="cell">$25 / user / month</div></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="web" class="anchor">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Web Hosting & Website Launch</h2>
+            <p>Pick the plan that matches where you are: host what you already have, or let us build and launch your site end-to-end.</p>
+          </div>
+        </div>
+
+        <div class="pricingGrid" aria-label="Web hosting plans">
+          <div class="priceCard">
+            <div class="pcTop">
+              <span class="tag">Plan 1</span>
+              <h3>Standard Web Hosting</h3>
+              <p class="sub">You upload and manage your site</p>
+            </div>
+            <div class="pcBody">
+              <div class="price"><div class="amt">$25</div><div class="per">/ month</div></div>
+              <ul>
+                <li>Cloud hosting + SSL</li>
+                <li>Uptime monitoring</li>
+                <li>Basic security hardening</li>
+              </ul>
+            </div>
+            <div class="pcFoot">
+              <a class="btn" href="#contact">Start hosting</a>
+            </div>
+          </div>
+
+          <div class="priceCard">
+            <div class="pcTop">
+              <span class="tag">Plan 2</span>
+              <h3>Full Web Launch</h3>
+              <p class="sub">We design, build, and get you live</p>
+            </div>
+            <div class="pcBody">
+              <div class="price"><div class="amt">$750+</div><div class="per">one-time</div></div>
+              <ul>
+                <li>Custom site (up to 5 pages)</li>
+                <li>Mobile responsive design</li>
+                <li>Domain/DNS coordination + SSL</li>
+                <li>Analytics + indexing setup</li>
+              </ul>
+              <div class="price" style="margin-top:14px"><div class="amt">$50</div><div class="per">/ month</div></div>
+              <ul>
+                <li>Managed hosting + backups</li>
+                <li>Security updates</li>
+                <li>Basic content updates</li>
+              </ul>
+            </div>
+            <div class="pcFoot">
+              <a class="btn primary" href="#contact">Launch my site</a>
+            </div>
+          </div>
+
+          <div class="priceCard">
+            <div class="pcTop">
+              <span class="tag">Add-ons</span>
+              <h3>Common Add-ons</h3>
+              <p class="sub">Enhancements as you grow</p>
+            </div>
+            <div class="pcBody">
+              <ul>
+                <li>Additional pages: <b>$100 / page</b></li>
+                <li>E-commerce: <b>Custom quote</b></li>
+                <li>SEO optimization: <b>Custom quote</b></li>
+                <li>Advanced tracking: <b>Custom quote</b></li>
+              </ul>
+              <p class="note">We’ll recommend add-ons only when they’ll actually move the needle.</p>
+            </div>
+            <div class="pcFoot">
+              <a class="btn" href="#contact">Ask about add-ons</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="domains" class="anchor">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Domains & Custom DNS</h2>
+            <p>Buy domains through Astrix and get professional DNS setup — including email authentication and VoIP records.</p>
+          </div>
+        </div>
+
+        <div class="twoCol">
+          <div class="card"><div class="cardInner">
+            <h3>Domains</h3>
+            <div class="table" role="table" aria-label="Domain pricing">
+              <div class="row" role="row"><div class="l" role="cell">Standard TLDs (.com/.net/.org)</div><div class="r" role="cell">$20 / year</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Premium TLDs (.io/.co/etc.)</div><div class="r" role="cell">$35–$75 / year</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Premium/vanity domain</div><div class="r" role="cell">Market price + $25 fee</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Annual domain management (optional)</div><div class="r" role="cell">$15 / domain / year</div></div>
+            </div>
+          </div></div>
+
+          <div class="card"><div class="cardInner">
+            <h3>DNS Setup & Management</h3>
+            <div class="table" role="table" aria-label="DNS pricing">
+              <div class="row" role="row"><div class="l" role="cell">Basic DNS setup (A/CNAME/MX)</div><div class="r" role="cell">$50 one-time</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Advanced DNS (SPF/DKIM/DMARC/SRV/TXT)</div><div class="r" role="cell">$100 one-time</div></div>
+              <div class="row" role="row"><div class="l" role="cell">VoIP/SIP DNS configuration</div><div class="r" role="cell">$150 one-time</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Basic DNS management (optional)</div><div class="r" role="cell">$10 / month</div></div>
+              <div class="row" role="row"><div class="l" role="cell">Advanced DNS management (optional)</div><div class="r" role="cell">$25 / month</div></div>
+            </div>
+            <p class="note">DNS changes can take time to propagate globally. We’ll set expectations clearly.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="anchor">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Contact</h2>
+            <p>Tell us what you’re trying to build and we’ll recommend a setup that fits your business and budget.</p>
+          </div>
+        </div>
+
+        <div class="twoCol">
+          <div class="card"><div class="cardInner">
+            <h3>Request a quote</h3>
+            <p class="muted">Copy/paste the template below into an email:</p>
+            <div class="table" aria-label="Email template">
+              <div class="row"><div class="l">Subject</div><div class="r">Astrix Quote Request</div></div>
+              <div class="row"><div class="l">Body</div><div class="r" style="font-weight:600; text-align:right">
+                Business name: [ ]<br>
+                Services needed: [FreePBX / SIP / Workspace / Domains / Web]<br>
+                # of users: [ ]<br>
+                Estimated concurrent calls: [ ]<br>
+                Domain name (if any): [ ]<br>
+                Timeline: [ ]<br>
+                Notes: [ ]
+              </div></div>
+            </div>
+            <p class="note">Add your business email and phone number here once finalized.</p>
+          </div></div>
+
+          <div class="card"><div class="cardInner">
+            <h3>What happens next</h3>
+            <ul>
+              <li><b>Discovery</b> — confirm goals, sizing, and requirements.</li>
+              <li><b>Proposal</b> — clear pricing with a simple Scope of Work.</li>
+              <li><b>Setup</b> — provisioning, configuration, and testing.</li>
+              <li><b>Go live</b> — launch and ongoing support options.</li>
+            </ul>
+            <div class="ctaRow" style="margin-top:14px">
+              <a class="btn primary" href="#voip">See VoIP plans</a>
+              <a class="btn" href="#web">See web plans</a>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footGrid">
+      <div>
+        <div class="logo" style="margin-bottom:8px"><div class="mark" aria-hidden="true"></div> Astrix <span class="muted">Communications</span></div>
+        <div class="small">
+          Managed FreePBX on AWS, SIP trunking, Google Workspace, domains & DNS, and web hosting.
+          Built in Maryland. Designed for reliability.
+        </div>
+      </div>
+      <div class="small">
+        <div><b>Business</b></div>
+        <div>Maryland, USA</div>
+        <div class="note">© <span id="y"></span> Astrix Communications LLC. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
